@@ -1,0 +1,35 @@
+{
+  "privileges": [],
+  "dataRoles": [
+    {
+      "name": "category",
+      "kind": "Grouping",
+      "displayName": "Category"
+    },
+    {
+      "name": "value",
+      "kind": "Measure",
+      "displayName": "Value"
+    }
+  ],
+  "dataViewMappings": [
+    {
+      "categorical": {
+        "categories": {
+          "for": {
+            "in": "category"
+          }
+        },
+        "values": {
+          "select": [
+            {
+              "bind": {
+                "to": "value"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
