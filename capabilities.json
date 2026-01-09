@@ -1,35 +1,104 @@
 {
-  "privileges": [],
   "dataRoles": [
     {
-      "name": "category",
+      "name": "date",
       "kind": "Grouping",
-      "displayName": "Category"
+      "displayName": "Hearing Date (Date)",
+      "description": "The date of the hearing. Drives grid placement."
     },
     {
-      "name": "value",
+      "name": "title",
+      "kind": "Grouping",
+      "displayName": "Case Number (Title)",
+      "description": "Displayed prominently in the cell."
+    },
+    {
+      "name": "type",
+      "kind": "Grouping",
+      "displayName": "Hearing Type (Type)",
+      "description": "Used for event categorization."
+    },
+    {
+      "name": "location",
+      "kind": "Grouping",
+      "displayName": "Courtroom (Location)",
+      "description": "Displayed in cell details."
+    },
+    {
+      "name": "subHeader",
+      "kind": "Grouping",
+      "displayName": "Description (Sub-Header)",
+      "description": "Used for tooltips."
+    },
+    {
+      "name": "visualIndicator",
       "kind": "Measure",
-      "displayName": "Value"
+      "displayName": "Active Warrant (Indicator)",
+      "description": "Boolean or flag to show high-priority icon."
     }
   ],
-  "dataViewMappings": [
-    {
-      "categorical": {
-        "categories": {
-          "for": {
-            "in": "category"
+  "objects": {
+    "starfieldSettings": {
+      "displayName": "Starfield Design",
+      "properties": {
+        "showStarBackground": {
+          "displayName": "Show Star Background",
+          "type": {
+            "bool": true
           }
         },
-        "values": {
+        "gridColor": {
+          "displayName": "Grid Color",
+          "type": {
+            "fill": {
+              "solid": {
+                "color": true
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "dataViewMappings": [
+    {
+      "table": {
+        "rows": {
           "select": [
             {
-              "bind": {
-                "to": "value"
+              "for": {
+                "in": "date"
+              }
+            },
+            {
+              "for": {
+                "in": "title"
+              }
+            },
+            {
+              "for": {
+                "in": "type"
+              }
+            },
+            {
+              "for": {
+                "in": "location"
+              }
+            },
+            {
+              "for": {
+                "in": "subHeader"
+              }
+            },
+            {
+              "for": {
+                "in": "visualIndicator"
               }
             }
           ]
         }
       }
     }
-  ]
+  ],
+  "privileges": []
 }
